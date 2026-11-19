@@ -1,0 +1,73 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\settopmatter{printacmref=false,printccs=false,printfolios=false}
+\pagestyle{empty}
+\input{metrics.tex}
+\title{CUDA Sparse Matrix--Vector Multiplication in CSR and ELL}
+\author{CIS 431/531 --- Homework 4}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{Implementation}
+The CSR scalar kernel assigns one thread per output row. The CSR warp variant
+assigns a full warp to a row, distributes consecutive entries among lanes,
+and uses shuffle instructions to reduce the partial sums. The CPU converts
+CSR to ELL by padding every row to the longest row and storing its slots in
+column-major order. The ELL kernel uses one thread per row. Adjacent threads
+read adjacent locations for a given slot and a sentinel marks the end of
+each row. This is the layout described by Bell and Garland in Section 3.2
+of their \href{https://www.nvidia.com/docs/IO/77944/sc09-spmv-throughput.pdf}{SpMV paper}.
+
+\section{Experiment}
+The supplied \texttt{cant} matrix has 62,451 rows and 4,007,383 entries
+after symmetric expansion. ELL width is 78, giving 4,871,178 allocated slots,
+about 22\% more storage for values and column indices. All runs used a
+GeForce RTX 5090 (170 SMs) under WSL2 with CUDA 13.2. We tested 32, 64, 128,
+256 and 512 threads per block. For each size, we let the grid cover all rows
+or capped it at 320 or 1,024 blocks. The capped kernels use grid-stride loops.
+
+CUDA events timed seven batches of 100 launches after ten warmup launches
+for each of 45 configurations (\SampleCount{} samples). These measurements
+exclude host conversion, allocation, transfers and result checking. Every
+variant was checked against a CPU COO reference. The worst absolute error
+was \InternalError{}. The ELL result differed from the supplied answer by
+at most \OfficialError{} after formatting.
+
+\section{Results}
+The best warp CSR median was \WarpUs\,$\mu$s, close to scalar CSR's
+\ScalarUs\,$\mu$s. At 64 threads per block, capping the warp grid at 320
+blocks raised the median from \WarpAutoUs{} to \WarpCapUs\,$\mu$s.
+With fewer warps in the grid, each warp processes more rows in sequence.
+The best ELL time was \EllUs\,$\mu$s, about \EllRatio$\times$ the best warp
+CSR time. The ELL layout helps adjacent threads read consecutive addresses,
+but the padding and different row lengths can limit those gains. The results
+are specific to repeated multiplies on the same matrix. Cache reuse and
+shared desktop GPU activity can affect timings.
+
+The starter's \texttt{CopyData} path uses pinned host buffers. For the CSR
+and ELL value arrays, median host-to-device rates were \CsrCopy{} and \EllCopy\,GB/s.
+Those figures measure transfers alone. For a one-off multiply, copying the
+values takes substantially longer than running the kernel.
+
+\begin{table}[!ht]
+\caption{Best launch configuration per kernel.}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Kernel & T/block & Cap & Blocks & $\mu$s\\
+\midrule
+\ResultRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.96\columnwidth]{scaling.pdf}
+\caption{Uncapped grid results. Lines show medians and shading shows interquartile ranges.}
+\Description{Timings by threads per block for CSR scalar, CSR warp, and ELL. The warp kernel has the lowest median near 64 threads per block.}
+\end{figure}
+
+\paragraph{Provenance.}
+Based on the course starter. Implementation, analysis and report used AI assistance.
+\end{document}

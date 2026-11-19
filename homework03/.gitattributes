@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.mtx binary
+# Keep spacing from the official starter files.
+READ.ME -whitespace
+mmio.c -whitespace
+mmio.h -whitespace
+*.pdf binary

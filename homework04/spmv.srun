@@ -1,0 +1,15 @@
+#!/bin/bash -l
+#SBATCH --account=cis431_531
+#SBATCH --partition=gpu
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=4G
+#SBATCH --time=00:15:00
+#SBATCH --output=spmv-%j.out
+#SBATCH --error=spmv-%j.err
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+: "${CUDA_MODULE:?Set CUDA_MODULE to a verified Talapas CUDA module}"
+module load "$CUDA_MODULE"
+make -B GPU_ARCH="${GPU_ARCH:-sm_80}"
+python3 benchmark.py --output "results/talapas-$SLURM_JOB_ID"

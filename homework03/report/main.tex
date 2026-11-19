@@ -1,0 +1,72 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printccs=false,printfolios=false}
+\pagestyle{empty}
+\input{metrics.tex}
+\title{CPU Sparse Matrix--Vector Multiplication in COO and CSR}
+\author{CIS 431/531 --- Homework 3}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{Implementation}
+For $y=Ax$, the COO representation stores a row, column and value for each
+nonzero. The parallel COO routine assigns contiguous ranges of these entries
+to threads and uses a lock per output row. CSR stores explicit row offsets.
+The parallel CSR routine assigns each row to one thread, which accumulates its
+dot product locally and writes its result once. Each format has a serial
+baseline. Bell and Garland describe the sparse layouts in Section 3 of their
+\href{https://www.nvidia.com/docs/IO/77944/sc09-spmv-throughput.pdf}{SpMV paper}.
+
+The reader converts Matrix Market coordinates from one-based to zero-based
+indices and expands the symmetric triangle of \texttt{cant}. To construct CSR,
+threads count rows in separate histograms. Each thread combines counts and
+scans a contiguous block of rows. A serial scan over one total per thread
+provides the starting offset for each block. The combined counts also define
+disjoint scatter ranges per thread and row, so entries within a row keep their
+input order without locks during conversion. Histogram memory scales with the
+product of row count and thread count.
+
+\section{Experiment}
+The supplied \texttt{cant} matrix has 62,451 rows and 4,007,383 entries after
+symmetric expansion. Tests used GCC 15.2.0 with \texttt{-O3 -fopenmp}
+on an AMD Ryzen 9 9950X3D under WSL2 (16 cores, two hardware threads per core).
+The OpenMP sweep used \ThreadList{} threads with core places and close binding.
+After a warmup, seven batches of ten calls were timed per method and thread
+setting with \texttt{omp\_get\_wtime}. Timing order rotated between batches.
+The \SampleCount{} batch measurements exclude matrix loading, conversion,
+lock initialization, and validation. All four methods agreed within
+\InternalError{} in memory. The formatted CSR output matched every value in
+the supplied answer. Plain \texttt{diff} detected the different line endings.
+
+\section{Results}
+CSR OpenMP reached \CsrSpeedup$\times$ its serial baseline at \BestCsrP{} threads
+and was \CooVsCsr$\times$ faster than the best parallel COO measurement.
+Parallel COO improved as threads were added but reached only
+\CooSpeedup$\times$ serial COO at \BestCooP{} threads. Each COO entry pays for
+locking, including at one thread. CSR removes that cost and streams contiguous
+slices of values and column indices. CSR performance fell at 32 threads,
+where SMT shares core and cache resources. Scheduling and memory effects
+were not separated by this experiment.
+
+\begin{table}[ht]
+\caption{Median time per multiply. Serial data is pooled across settings. Parallel rows show the best measured configuration.}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Method & Threads & Time (ms)\\
+\midrule
+\ResultRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{scaling.pdf}
+\caption{Median batch timing on \texttt{cant}. Shading shows the interquartile range.}
+\Description{Log-scale timings for COO and CSR. Parallel CSR is fastest at 16 threads. Parallel COO approaches the serial COO time at 32 threads.}
+\end{figure}
+
+\paragraph{Provenance.}
+Based on the course starter. Implementation, analysis and report used AI assistance.
+\end{document}

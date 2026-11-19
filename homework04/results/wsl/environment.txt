@@ -1,0 +1,14 @@
+matrix,rows,cols,expanded_nnz,ell_width
+cant,62451,62451,4007383,78
+CUDA GPU,SM count,compute capability
+NVIDIA GeForce RTX 5090,170,12.0
+7 batches of 100 launches per kernel after 10 warmup launches.
+Matrix SHA-256: ac3ffe2f28df4d2a05fd8351aace76cf619a6ffe9187a23ffee835510dfed702
+Linux 6.6.114.1-microsoft-standard-WSL2
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Mon_Mar_02_09:52:23_PM_PST_2026
+Cuda compilation tools, release 13.2, V13.2.51
+Build cuda_13.2.r13.2/compiler.37434383_0
+name, driver_version
+NVIDIA GeForce RTX 5090, 617.14
