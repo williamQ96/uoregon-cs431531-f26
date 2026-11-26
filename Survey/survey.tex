@@ -1,0 +1,276 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.17}
+\settopmatter{printacmref=false,printfolios=true}
+\setcopyright{none}
+\usepackage{balance}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title[High-Throughput Offline LLM Inference on GPUs]{High-Throughput Offline LLM Inference on GPUs}
+\subtitle{A Survey of Scheduling, Memory Management, and Parallel Execution}
+\author{Zhongyi “William” Qiu}
+\begin{document}
+\begin{abstract}
+An offline inference job ends when the last usable result arrives. This makes the order in which a graphics processing unit (GPU) processes a known collection of prompts a consequential choice. This survey asks how that choice evolved in systems for large language model inference. Iteration-level scheduling lets another sequence enter as soon as one finishes. Paged allocation makes memory available to the newcomer. An offline scheduler can then choose a request whose document is still cached or whose prefill can run alongside ongoing generation. In BatchLLM, throughput on an A100 was about 30\% higher than a tuned vLLM baseline for an industrial search-snippet workload. A microbenchmark with much longer, more widely shared prefixes produced a \(10.8\times\) gain. Their different models and workloads make the application result a better starting point for reasoning about a new document collection. The survey closes by showing how to test which mechanism shortens an extraction job while preserving the quality of its records.
+\end{abstract}
+\maketitle
+\hypersetup{pdfauthor={Zhongyi “William” Qiu}}
+
+\section{Introduction}
+A search engine may need fresh snippets for an entire collection of documents before it can publish an index. Each request resembles an ordinary chat completion. The model reads a document and a query, then generates a short answer. The operating conditions are quite different. All the inputs can be available before the first forward pass, several queries may refer to the same document, and returning the first answer early does little to advance publication. What matters is the time from starting the job to returning its last usable answer. The snippet workload in BatchLLM gives this distinction a concrete setting~\cite{batch}.
+
+Autoregressive generation poses an unusual high-performance computing problem on graphics processing units (GPUs). Each output token depends on the previous one. Parallelism is abundant across prompt positions, across model dimensions, and across independent requests, but the number of active requests changes as outputs finish. Meanwhile, every surviving sequence accumulates attention state. Adding a request to a batch can improve reuse of model weights while increasing the amount of history the GPU must read on every subsequent step. Two runs with the same model, device count, and number of input tokens can therefore have different completion times simply because their prompts reach the GPU in a different order~\cite{orca,vllm,batch,blend}.
+
+Consider the moment when one short answer finishes and another question about a document is waiting. Orca can admit that question at the next generation step~\cite{orca}. PagedAttention determines how much memory the newcomer needs and which blocks it can share~\cite{vllm}. BatchLLM and BlendServe can look ahead and choose among the waiting questions~\cite{batch,blend}. The choice poses a trade-off. A question about a resident document saves prefill work. A question about a new document may give the GPU useful prompt work to run alongside the remaining decoders. An order that maximizes cache hits can therefore leave the last few answers taking longer to finish.
+
+The scope is finite jobs on dense, decoder-only models, principally on one GPU or one multi-GPU node. The selected work, published or circulated from 2022 through 2026, changes which requests can run, what state must stay resident, or where that state is consumed. Section~\ref{sec:survey} follows those decisions from a single generation step to a whole queue and then across devices. Section~\ref{sec:evidence} examines the measurements that bear on job completion time. Section~\ref{sec:case} applies the resulting distinctions to schema extraction. Online serving and TPU partitioning studies supply evidence about individual mechanisms, with their original objectives and hardware identified where their results are used.
+
+\section{The cost of finishing a batch}
+\subsection{Two phases with different shapes}
+For a prompt followed by \(g\geq 1\) generated tokens, \emph{prefill} processes the known prompt positions under a causal attention mask, computes their keys and values (KV), and produces logits for the first output token. The remaining \(g-1\) tokens require dependent \emph{decode} steps. The executor keeps earlier keys and values in memory so that it can attend to the history without recomputing its projections. Several sequences can take their next steps together even when their individual histories have different lengths~\cite{orca,vllm}.
+
+The projection and feed-forward layers illustrate why batching helps. At small decode batch sizes, reading a layer's weights can take longer than doing the arithmetic for one new position. A second sequence supplies another row to the same matrix multiplication, so the executor gets more useful work from each weight tile it reads. Prefill provides many such rows from a single long prompt. Decode attention behaves differently. A new query for each sequence must read that sequence's history, which can grow even while the batch width stays fixed. On long contexts, faster weight projections can expose attention as the dominant cost. Arithmetic intensity, measured in operations per byte moved, depends on the operation, active width, and context length as well as on the phase name~\cite{pope,hydra,flashinfer}.
+
+A capacity calculation helps predict where wider batches stop helping. Let \(L\) be the number of layers, \(H_{\rm kv}\) the number of KV heads per layer, \(d\) the dimension per head, and \(b\) the bytes per stored element. For a model with uniform layers and full, uncompressed attention, the resident KV bytes per token are
+\begin{equation}
+  k=2 L H_{\rm kv} d b .
+  \label{eq:kv}
+\end{equation}
+The factor of two accounts for both keys and values. For an illustrative model with \(L=32\), \(H_{\rm kv}=8\), \(d=128\), and \(b=2\), this is 128 KiB per token. A 4,096-token history occupies 512 MiB. Sixteen private histories of that length need 8 GiB before weights, workspace, or allocator overhead. If the first 3,072 positions are identical and fully shareable, the ideal payload is only \( (3{,}072+16\times1{,}024)k=2.375\) GiB. Whether the engine also avoids reading that shared payload sixteen times is a separate issue addressed in Section~\ref{sec:reuse}.
+
+\subsection{Measuring finite jobs and online services}
+Let \(T\) be the time to finish a fixed batch of \(N\) requests, commonly called the \emph{makespan}. The request rate is \(N/T\), and output-token throughput is \(\sum_i g_i/T\) for output lengths \(g_i\). When the outputs are fixed, both measures rank systems by makespan. If a decoder produces longer explanations, however, it can score more tokens per second while finishing fewer documents. For extraction, let \(V\) count records that pass a specified acceptance test. With \(G\) GPUs allocated for \(T\) seconds, the job yields \(3600V/(GT)\) accepted records per GPU-hour. This charges the job for devices that become idle while the last documents finish.
+
+Caching makes even the numerator of a token counter important. One counter can credit every prompt token requested by the application. Another can count only positions for which the GPU actually computed a new KV state. Grouping ten questions about one document leaves the first count unchanged and can sharply reduce the second. A run can thus finish more questions per hour while executing fewer prefill tokens per second. For a fixed corpus, reporting both the logical input length and the uncached prompt work distinguishes eliminating work from executing the remaining work faster~\cite{batch,vllm}.
+
+Online serving adds an arrival process and a latency contract. Time to first token (TTFT) includes the wait before a request's first output. Time per output token (TPOT) in DistServe averages the intervals after that first token for each request~\cite{dist}. This differs from Sarathi-Serve's high percentile over individual time-between-tokens observations, which exposes stalls hidden by an average~\cite{sarathi}. An engine can sustain more arrivals under either latency contract even if a finite batch would finish in the same time. Conversely, an offline scheduler may improve makespan by reordering requests that an online service would have to serve promptly.
+
+\section{Survey of offline inference systems}
+\label{sec:survey}
+\subsection{Keeping generation slots occupied}
+\subsubsection{Recovering vacant generation slots}
+With a fixed batch, all requests enter together and the next group waits for the longest output. Table~\ref{tab:slots} isolates the resulting loss of parallelism. Four ready requests have four, one, one, and four decode steps left. A device can advance two independent sequences per step. Both schedules process the same ten useful steps. Replacing a completed sequence at the next boundary removes two iterations from the end of this job. The example assumes equal step duration and omits prefill. Its slot counts illustrate the scheduling mechanism without predicting GPU time.
+
+\begin{table}[t]
+\caption{Two execution slots and four requests. Each pair identifies the requests advanced in one iteration. A dash denotes a vacant slot.}
+\label{tab:slots}
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Iteration & Fixed request batches & Refill each iteration\\
+\midrule
+1 & A, B & A, B\\
+2 & A, -- & A, C\\
+3--4 & A, -- & A, D\\
+5 & C, D & --, D\\
+6 & --, D & --, D\\
+7--8 & --, D & finished\\
+\midrule
+Useful / available slots & 10 / 16 & 10 / 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Orca made this replacement practical by giving the scheduler control after each model iteration. It also recognized that layer operations have different batching requirements. Projections on token vectors can be concatenated across requests, while attention must respect each request's history and position. Its selective batching design combines compatible operations and handles attention separately. An implication for an offline engine is that variable output lengths alone justify iteration-level admission. Requests need not arrive at different wall-clock times for a fixed batch to waste capacity~\cite{orca}.
+
+On GPT-3 175B, matching a median request latency of 190 ms per generated token gave 6.81 requests/s for Orca and 0.185 for FasterTransformer. The authors report a \(36.9\times\) throughput ratio~\cite[Fig.~10(b)]{orca}. Dividing each request's latency by its output length includes time spent waiting as well as computing. An engine that already supports continuous batching has recovered much of the opportunity illustrated in Table~\ref{tab:slots}. The next bottleneck is often admitting a new prompt without holding up the decoders that remain.
+
+\subsubsection{Deciding how much prefill to admit}
+Replacing a finished sequence introduces work with a different shape. A new sequence requires prefill before it can occupy a regular decode slot. If its entire prompt enters one iteration, the active decoders can wait for thousands of prompt positions before making further progress. If every waiting prompt is deferred, the number of decoders eventually falls and the weight matrices are read for fewer rows. A token budget lets the scheduler choose how many prompt positions to process in the next step after accounting for the active decoders.
+
+Sarathi-Serve divides a prompt into chunks and admits chunks alongside ongoing generation. A chunk bounds the prompt work in one iteration and gives successive pipeline microbatches more similar shapes. Very small chunks incur more scheduling steps and can underfill a matrix multiplication. On one A100 with Mistral-7B, the authors report up to \(2.6\times\) the serving capacity of vLLM, measured in sustainable queries per second under a 99th-percentile time-between-tokens target~\cite[Fig.~10]{sarathi}. For a finite file of prompts, chunking offers the same control over iteration shape. Whether that control shortens the run depends on how much waiting or idle capacity it removes.
+
+Zhang et al.\ measured how step time grows as the total number of scheduled tokens increases. They fitted a separate slope at each fixed decode fraction. In the Qwen3-4B experiment in their Figure~1, the slope for mixed batches overtook the decode-only slope near a 20\% decode fraction on an RTX PRO 6000 and near 80\% on an H200~\cite{threshold}. The comparison concerns the marginal cost per scheduled token at a given mix. To apply it to a corpus, one needs the mix in the running iterations. A job in which one fifth of all tokens are generated can move from nearly pure prefill at startup to pure decode at the end.
+
+For a finite queue, the scheduler can change that progression. Starting some decoders early leaves work with which to overlap later prompt chunks~\cite{batch}. The choice has a memory cost. Each sequence that starts now retains its history until it finishes or is preempted. Before choosing the best request to admit, an engine must be able to tell whether it can afford that request at all.
+
+\subsection{Making room for the next sequence}
+\subsubsection{Allocation determines admissible parallelism}
+An engine can have ample arithmetic capacity and a queue of ready requests yet lack room for another sequence. Reserving contiguous space for a maximum output length commits memory to positions that may never exist. Even a good length estimate can leave gaps when sequences finish in a different order. On the workload in Figure~2 of Kwon et al., the three Orca-style allocation policies used 20.4--38.2\% of the KV memory for actual token state, compared with 96.3\% for vLLM~\cite{vllm}. This is a comparison of KV allocations. The percentages do not measure utilization of the GPU's total memory or compute units.
+
+PagedAttention separates a sequence's logical positions from their physical locations. A sequence owns a table of fixed-size blocks, and the attention kernel consults that table when it reads the keys and values. The allocator can give a growing sequence any free block and return blocks when the sequence finishes. Waste at the end of an unshared sequence is bounded by the unused positions in its last block. Smaller blocks reduce that loss but increase the number of table entries visited by the kernel. A choice that makes the allocator efficient in bytes can therefore give the kernel a less convenient access pattern~\cite{vllm,flashinfer}.
+
+Block-level indirection also supports sharing. Multiple continuations of one prompt can reference the same physical blocks until their histories diverge. Copy-on-write protects the common state if a branch would otherwise modify a shared block. This benefits beam search and parallel sampling, where the engine knows which requests descend from one prompt. Separate callers submitting the same document introduce an additional problem. The engine must recognize the common prefix and find its blocks while they are still resident. Paging supplies the storage abstraction. The matching and replacement policy determines the hits~\cite{vllm,sglang}.
+
+Preemption exposes another trade-off. Evicting a running sequence can free enough blocks to keep others moving, but restoring it later requires transferring its state or rebuilding it from the prompt and generated history. Recomputing a short history may cost less than moving it across a slow link. A long history with many future readers raises the cost of eviction. In a finite job the engine can sometimes avoid both costs by delaying admission of one memory-intensive group until another finishes. A peak allocated-memory reading alone hides these paths. The number of preemptions, recomputed tokens, and transferred bytes explains why a lower apparent peak can coincide with a slower job~\cite{vllm,batch}.
+
+\subsubsection{When the weights do not fit}
+Paging can recover unused cache capacity, but the weights of a large model can themselves exceed device capacity. DeepSpeed Inference and FlexGen address this regime with a memory hierarchy that extends into host memory and storage~\cite{ds,flex}. Their motivation differs from that of a prefix cache. A host link may be a good place from which to fetch weights once for a large group of requests. It is a poor place from which to fetch the same layer anew for each of many tiny decode steps. The scheduler must decide how much useful work to do between transfers.
+
+FlexGen searches for placements of weights, activations, and KV state, then reuses each loaded layer across microbatches. With compressed weights and cache, OPT-175B on one 16 GB T4 reached roughly one generated token/s at effective batch size 144~\cite[Secs.~6.1--6.2]{flex}. That rate counts output tokens over prefill plus decode time. The throughput tests used dummy weights, and the authors evaluated accuracy separately with real weights. Effective batch size counts the sequences that can reuse a layer across microbatches. This result addresses a capacity-limited deployment. For a smaller model whose weights and active histories already fit, the more immediate question is how often those histories must be computed and read.
+
+The distinction matters when interpreting the phrase \emph{memory bound}. A job can fail to fit in capacity, fit but exhaust high-bandwidth memory (HBM) bandwidth, or wait on a slower host interconnect. Each diagnosis points to a different change. Sharing blocks can admit more sequences, shared-prefix attention can reduce HBM reads, and reuse across microbatches can amortize transfers. A single measure of GPU utilization cannot distinguish these cases. An informative experiment changes one resource demand at a time and observes the response in job time~\cite{flex,hydra,pope}.
+
+\subsection{Choosing which prompts run together}
+\label{sec:reuse}
+\subsubsection{Three distinct benefits of a shared prefix}
+Suppose many requests begin with the same document and end with different questions. There are three opportunities for reuse. First, the prompts can point to one stored copy of the document's KV state. Second, the executor can skip the document's prefill for later questions. Third, when several questions decode simultaneously, their attention queries can read the common state together. These opportunities require progressively more coordination. A cache hit can save prefill on a question arriving minutes later. A joint attention computation requires queries to be ready at the same instant~\cite{vllm,sglang,hydra}.
+
+SGLang's RadixAttention maintains a tree keyed by token prefixes and can reuse the longest matching resident prefix when a request enters. After two prompts diverge, the suffix of one ordinarily has different contextual keys and values from the same text in the other. Consider a template whose first field contains a unique document ID. Even if a long schema follows that ID verbatim in every prompt, the common token prefix may end at the ID. A schema placed before the document can expose a much larger reusable prefix. This is an application change that needs a quality check because changing the order of instructions can change the output. Tokenizing the actual rendered prompts reveals the reuse available to the engine~\cite{sglang}.
+
+Hydragen attacks repeated reads during decode. It computes attention for each query over two regions, the shared prefix and its private suffix. Each partial attention produces a normalized value vector and a normalizer. If the prefix and suffix vectors are \(o_p,o_s\) and their log-normalizers are \(\ell_p,\ell_s\), the merged vector in exact arithmetic is
+\begin{equation}
+    o=e^{\ell_p-\ell}o_p+e^{\ell_s-\ell}o_s,\qquad
+    \ell=\log(e^{\ell_p}+e^{\ell_s}).
+\end{equation}
+The implementation can evaluate the log-sum stably. This identity lets the GPU batch different queries against the same prefix matrix without changing the attention definition. The remaining suffix operations use each query's own history. The benefit grows with the share of attention time spent reading the common region and falls as the private suffixes grow~\cite{hydra}.
+
+In Hydragen's CodeLlama-13B experiment, eight 40 GB A100s held the model and the histories of up to 1,024 continuations of one prompt. With a 16,256-token prefix and 128 output tokens per continuation, the authors report up to \(32\times\) the decoding throughput of their best vLLM baseline~\cite[Fig.~3(b), Sec.~4.1]{hydra}. A collection of unique documents has no comparable group of readers. Its aggregate size alone says little about whether the GPU can reuse prefix reads in this way.
+
+\subsubsection{Matching kernels to the layout}
+FlashAttention illustrates a different form of reuse. By tiling attention and accumulating softmax statistics on chip, it avoids writing and rereading the full matrix of attention scores in high-bandwidth memory~\cite{flash}. This saves movement within an attention computation even for a unique prompt. Hydragen finds an additional opportunity \emph{across} sequences. The two ideas answer different questions about which bytes can be reused. An efficient tiled implementation for each sequence can still issue redundant reads when hundreds of independent queries traverse a common document.
+
+FlashInfer brings the executor's variable shapes and storage layouts into kernel selection. It supports paged and other KV layouts, partitions work to handle uneven lengths, and separates planning from execution so that changing requests can be served with CUDA Graph-compatible kernels~\cite{flashinfer}. An uneven batch can otherwise leave a few long attention operations running after most thread blocks finish. At the other extreme, a small batch can spend an appreciable fraction of its step launching kernels. DeepSpeed's operator fusion reduces launches and intermediate memory transactions in this regime~\cite{ds}. These techniques affect the cost of a scheduler's chosen batch. A change of backend can therefore shift the chunk size or prefix-sharing threshold that previously gave the shortest job.
+
+\subsubsection{Choosing when the next reader runs}
+An online cache normally knows recency and the requests already waiting. An offline scheduler also knows how far away the next reader of a document lies in the input file. Consider four requests in the order \(A_1,B_1,A_2,B_2\), where letters identify long documents and subscripts identify questions. If the idle cache holds one document and the requests run sequentially, this order yields four cold document prefills. Reordering them as \(A_1,A_2,B_1,B_2\) reduces the cold count to two. If both documents fit until their final readers finish, the orders can have identical hit counts. The value of sorting depends on \emph{reuse distance} relative to available cache capacity.
+
+SGLang shows precisely how far locality alone can take the scheduler. For a known request set, its Theorem~3.1 gives a depth-first traversal of the prefix tree that attains the optimal cache hit rate when the cache can hold the longest request~\cite{sglang}. Each tree edge represents a segment that must be computed at least once. Visiting a subtree while its ancestors are resident lets all its descendants use that computation. The result settles an ordering question for \emph{cache hits}. Two subtrees can still yield very different lengths of time spent in decode. Their visiting order can change when the last decoder finishes, even if each prefix is computed exactly once.
+
+BatchLLM identifies matching prefixes across the finite queue and ranks the resulting groups. Its design favors requests with more expected decode work relative to prefill. In the implemented group score, the authors approximate output length by the same constant for every request, motivated by the narrow output-length distributions of several industrial tasks. Equation~3 therefore ranks groups by the inverse of their prefill token count, counting a shared prefix once~\cite[Sec.~3.3.2]{batch}. Processing groups with little prefill first starts decoders that can accompany later, larger prefills. BatchLLM also adjusts token batch sizes to available memory. Sorting, memory-based batch sizing, and the attention backend all contribute to the system evaluated below.
+
+BlendServe takes a different approach to unknown output lengths. It executes a sample of requests, uses their observed lengths to estimate the compute density of prefix-tree branches, and draws from branches with complementary resource demands~\cite{blend}. The difference matters for extraction. A constant output estimate may be adequate when each document yields a few fixed fields. If a single template can yield either one line item or a hundred, sampled completions supply information the template alone cannot reveal. Both schedulers nevertheless face the same placement question when a second GPU is added. Sending related requests to different devices can undo the reuse each scheduler arranged locally.
+
+The scheduling conflict is visible even with the execution engine held fixed. On a single A100, Zhao et al.\ compared two NanoFlow scheduling policies on synthetic traces for an 8B Llama model. On traces with little prefix sharing, the policy that balanced resource demand achieved higher throughput. With more sharing, the depth-first policy benefited from locality. BlendServe could draw work from complementary branches while keeping related prompts near each other~\cite[Fig.~7(a), Sec.~6.3]{blend}. This gives a practical interpretation to the cache-hit theorem. When there is little duplicated prompt work to remove, even an order that removes all of it can still leave considerable scope for better GPU scheduling.
+
+\subsection{Placing requests and state across devices}
+\subsubsection{Replicating or partitioning the model}
+Data parallelism assigns a full model replica and a subset of requests to each GPU. It avoids cross-device collectives in a forward step, but each replica has its own cache and queue. Splitting a set of questions about the same document over four replicas can require four independent document prefills. Keeping every question on one replica preserves locality but can leave the other three idle if one document has most of the questions. A practical partitioning decision is the size of a prefix group one is prepared to split. The price of a split is an extra prefill and a second copy of the shared state. The potential return is a shorter final drain~\cite{blend,batch}.
+
+\begin{table*}[t]
+\caption{Reported measurements and their scope. Each row is a comparison within the cited study. Ratios across rows have different denominators.}
+\label{tab:evidence}
+\small\centering
+\begin{tabularx}{\textwidth}{@{}P{0.13\textwidth}P{0.24\textwidth}P{0.29\textwidth}Y@{}}
+\toprule
+Study & Model or workload & Reported result & Condition for interpreting the result\\
+\midrule
+Orca~\cite{orca} & GPT-3 175B, distributed A100 deployment & \(36.9\times\) request rate vs.\ FasterTransformer & Matched median request latency normalized by generated length (Fig.~10(b)).\\
+PagedAttention~\cite{vllm} & OPT models and LLaMA-13B on serving traces & \(2\)--\(4\times\) throughput vs.\ FasterTransformer and Orca baselines & Comparable latency. More live KV state fits in the same memory budget.\\
+FlexGen~\cite{flex} & OPT-175B, one 16 GB T4 with host memory & About 1 generated token/s at effective batch 144 & Absolute rate over prefill and decode with compression (Sec.~6.1).\\
+Sarathi-Serve~\cite{sarathi} & Mistral-7B, one A100 & Up to \(2.6\times\) serving capacity vs.\ vLLM & Sustainable query rate at a tail target for time between tokens (Fig.~10).\\
+Hydragen~\cite{hydra} & CodeLlama-13B, eight 40 GB A100s & Up to \(32\times\) decoding throughput vs.\ best vLLM baseline & 1,024 continuations share a 16,256-token prompt (Fig.~3(b)).\\
+BatchLLM~\cite{batch} & Fine-tuned Qwen2.5-7B, 8,000 search-snippet queries & Reported \(1.30\times\) throughput on A100, \(1.26\times\) on MI200 & Finite workload vs.\ vLLM v0.6.4 with chunking and prefix caching (Table~1).\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Tensor parallelism partitions layer operations across devices. It can make a model fit and can reduce the compute or memory traffic each rank contributes to a step. It also introduces collective communication in successive layers, with a startup cost that is especially visible when a decode step contains few tokens. The comparison with replicas must charge both strategies for the same devices. Two replicas that each process half a queue compete with one two-device tensor-parallel group that processes the whole queue. Speeding up one request on the latter group does not establish that it finishes the queue first~\cite{pope,ds}.
+
+Pope et al.\ demonstrate the importance of separating phases even within one hardware platform. On 64 TPU v4 chips their PaLM 540B configuration achieved 29 ms per generated token at small batch with int8 weight quantization. Their reported 76\% model FLOP utilization (MFU) describes a \emph{large-batch input-processing} configuration~\cite{pope}. Treating these two numbers as simultaneous would describe a configuration the paper did not measure. The transferable result is the method of comparing weight, activation, and communication costs for a proposed partition. A collective that stays within a fast local interconnect can have a different cost when one link crosses a node boundary.
+
+Pipeline parallelism splits the layers into stages and sends activations between stages. A node can execute different microbatches at different stages, provided the scheduler supplies enough work of comparable duration. Long unchunked prefills mixed with short decode steps can make one stage wait for another. Sarathi-Serve's chunking regularizes the amount of work presented to the pipeline, addressing this source of idle time~\cite{sarathi}. A finite batch adds a fill and drain interval even in a perfectly balanced pipeline. Increasing the number of stages raises the amount of independent work needed to hide that interval. The geometry of a job matters as much as whether its model fits.
+
+\subsubsection{Putting prefill and decode in different places}
+DistServe assigns prefill and decode to separate GPU groups and selects a parallel configuration for each. This prevents a prompt kernel from delaying a decoder on the same GPU, but requires sending the prompt's KV state to the decode group. On ShareGPT chatbot workloads, DistServe sustained \(2.0\)--\(4.6\times\) the per-GPU request rate of vLLM and \(1.6\)--\(7.4\times\) that of DeepSpeed-MII at the 90\% attainment target for both TTFT and TPOT~\cite[Fig.~8, Sec.~6.2]{dist}. An offline job has a different break-even point. With short answers, for instance, the decode group can empty its queue while the prefill group is still reading documents. Dedicated GPUs pay off only if the time they save covers the resulting idle time and state transfers.
+
+Equation~\ref{eq:kv} gives a first check on this trade. Shipping one 4,096-token state from the illustrative model means moving 512 MiB if the destination has no reusable state. At a sustained end-to-end payload rate of 25 GiB/s, moving it takes at least 20 ms before protocol or synchronization overhead. This estimate uses an assumed link rate. The critical path includes only the portion of the transfer that cannot overlap other work. A trace of simultaneous compute and transfer is consequently more informative than dividing every request's KV size by the nominal link rate and adding the results.
+
+DuetServe explores an intermediate point. It normally runs prefill and decode together, but when it predicts a violation of a time-between-tokens target, it partitions the streaming multiprocessors of a GPU between the phases. This avoids sending the entire request state to another device and makes the allocation reversible at finer granularity~\cite{duet}. The workloads still share memory bandwidth. A compute partition alone cannot remove all interference when both phases need the same HBM channels. Taken together, Sarathi-Serve, DuetServe, and DistServe show how the duration of a prefill chunk, its share of the compute units, and the physical location of its state each affect interference.
+
+\section{What published gains measure}
+\label{sec:evidence}
+For a fixed corpus, the natural comparison is the wall time for the same work on the same hardware. Much of the literature instead measures a particular obstacle to finishing that work. Orca asks how many arrivals an engine can handle at matched latency. FlexGen asks what generation rate is possible when the weights exceed device memory. Hydragen isolates the decode phase after a shared prompt is available. Table~\ref{tab:evidence} identifies the timing boundary or service condition for each result. BatchLLM offers a closer test of the whole-job argument because its input is a finite collection with known prefix structure.
+
+\subsection{A controlled comparison within one workload}
+The snippet workload from the introduction supplies a comparison with the documents held fixed. Zheng et al.\ sampled 8,000 queries. A common prefix averaged about 1,570 tokens and appeared in about three requests. The authors ran these inputs with a fine-tuned Qwen2.5-7B model~\cite[Sec.~4.2.2]{batch}. Figure~\ref{fig:snippet} shows that chunked prefill alone made little difference on the A100. Prefix caching raised throughput appreciably, and combining it with chunking raised throughput further. The bars for each device use its own base vLLM throughput as their denominator.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+% Original (unnormalized) values in Table 1 of Zheng et al.
+\pgfplotstableread{
+setting A100 MI200
+1 5.45 2.75
+2 5.48 2.84
+3 6.20 3.27
+4 6.71 3.36
+5 8.67 4.24
+}\snippetdata
+\begin{axis}[
+    width=\columnwidth,height=4.5cm,
+    ybar=1pt,bar width=7pt,ymin=0,ymax=1.84,
+    ylabel={Relative throughput},ytick={0,0.5,1,1.5},
+    xtick={1,2,3,4,5},xticklabels={Base,Chunk,Cache,Both,BatchLLM},
+    xmin=0.5,xmax=5.5,
+    axis x line*=bottom,axis y line*=left,
+    tick label style={font=\scriptsize},label style={font=\small},
+    ymajorgrids=true,grid style={black!14},
+    legend style={font=\scriptsize,draw=none,at={(0.03,0.97)},anchor=north west,legend columns=2},
+    tick align=outside,enlarge x limits=false
+]
+\addplot[draw=black!75,fill=black!75] table[x=setting,y expr=\thisrow{A100}/5.45] {\snippetdata};
+\addplot[draw=black!65,fill=black!19] table[x=setting,y expr=\thisrow{MI200}/2.75] {\snippetdata};
+\legend{A100,MI200}
+\end{axis}
+\end{tikzpicture}
+\caption{Industrial snippet-generation throughput relative to the vLLM v0.6.4 base configuration on each device. Chunk enables chunked prefill, Cache enables prefix caching, and Both enables both. Replotted from Zheng et al., Table~1~\cite{batch}.}
+\Description{Five paired bars on each device rise from a normalized baseline of one to roughly 1.23 with both options and to 1.59 on A100 or 1.54 on MI200 with BatchLLM.}
+\label{fig:snippet}
+\end{figure}
+
+On A100 the published throughput values are 5.45 for base vLLM, 6.71 with both options, and 8.67 for BatchLLM. The same numerator gives a \(1.59\times\) gain over the first baseline and \(8.67/6.71 \simeq 1.29\times\) over the second. The authors label the latter \(1.30\times\). On MI200 the corresponding tuned-baseline ratio is \(4.24/3.36 \simeq 1.26\times\)~\cite[Table~1]{batch}. All the bars are system-level measurements. The improvement beyond the tuned baseline includes changes to grouping, batching, and attention execution.
+
+The \(10.8\times\) result comes from a separate A100 microbenchmark using Llama-3.1-8B-Instruct. With 16,000 shared tokens and 16 requests per prefix, BatchLLM reached \(10.8\times\) the best tested vLLM configuration. Within that same sweep, a 2,000-token prefix shared by two requests yielded \(1.7\times\) over vLLM~\cite[Fig.~7, Sec.~4.2.1]{batch}. This within-model comparison supports the claim that prefix length and sharing degree matter. Comparing \(10.8\times\) with the industrial \(1.30\times\) additionally changes model and workload, so it cannot isolate the cost of sharing alone.
+
+Whole-batch planning also has a cost before the first GPU step. For the industrial workload, the BatchLLM authors time prefix identification from inserting token IDs into a tree to producing the request groups. It took 1.51 seconds, alongside 919.54 seconds of processing for the already grouped requests~\cite[Sec.~4.3.1]{batch}. In this run the planning time was about 0.16\% of the latter interval. That boundary excludes producing the token IDs in the first place. A job with short, mostly unique prompts might have less GPU work over which to amortize grouping. Timing the grouping stage separately makes the comparison testable for such a job.
+
+A new application can measure two quantities before borrowing either result. The first is the number of prompt tokens that can be skipped across its actual documents, since a hit on a short header saves much less work than a hit on an entire document. The second is the fraction of elapsed time spent outside the GPU. BlendServe, for example, excludes CPU tokenization and scheduling from its principal GPU-focused comparison~\cite{blend}. Those costs fall inside a user's clock when one file must be transformed into another. Both quantities shape the extraction example that follows.
+
+\section{Implications for offline schema extraction}
+\label{sec:case}
+Suppose a decoder-only model with fewer than ten billion parameters must extract typed fields from a finite collection of documents on H200 GPUs using vLLM. As in snippet generation, a shared instruction may precede every document. Unlike several questions about the same source, however, one extraction per unique document offers no reuse of that document across requests. The proposed evaluation asks whether template reuse, wider batches, or a second GPU would deliver the checked records sooner.
+
+\subsection{Establishing the workload and the baseline}
+Tokenize the prompts after inserting the template, document, and delimiters. Measure how many leading tokens match, for how many requests, and at what distance in the original order. Keep the prompt-length distribution and estimate the output-length distribution on a separate calibration set. A template that fixes the list of field names can still produce a long array of line items. Retain document identifiers when reordering so that the same records can be checked in each run.
+
+Begin with one H200 and keep the model revision, precision, tokenizer, grammar, decoding policy, output cap, and attention backend fixed. SGLang, for example, optimizes structured decoding as well as prefix reuse~\cite{sglang}. Changing the grammar between runs could change how many records pass validation. Even with deterministic decoding, check the outputs because different batch shapes can change floating-point reductions.
+
+Distinguish usable syntax from correct values. Well-formed JSON can contain a total copied from the wrong row of an invoice. On a labeled subset, check normalized field values against ground truth and count records whose required fields are all correct. On the full corpus, report schema-valid records per GPU-hour, failure and retry counts, and the field accuracy observed on the labeled subset. This keeps a faster run from receiving credit for incomplete records.
+
+\subsection{Experiments that distinguish the mechanisms}
+Table~\ref{tab:experiments} gives a staged design. The proposed concurrency values and token budgets span a range in which to look for a bottleneck. The per-step token limit counts work scheduled in a single iteration. The sequence limit bounds the number of sequences advanced together. Neither parameter specifies the maximum length of one document~\cite{vdocs}. Enabling chunked prefill throughout the first sweep lets a long input be processed across several iterations when it exceeds the token budget.
+
+\begin{table}[t]
+\small
+\caption{Proposed comparisons on H200. Each stage uses the same documents and output policy.}
+\label{tab:experiments}
+\begin{tabularx}{\columnwidth}{@{}P{0.23\columnwidth}Y@{}}
+\toprule
+Question & Controlled comparison\\
+\midrule
+Is the batch underfilled? & Cross active-sequence limits 4, 8, 16, 32 with per-step token limits 512, 2,048, 8,192 on one GPU.\\
+Is prefill repeated? & Cross cache off/on with original order and grouping by exact token prefix. Start each measured job with empty prefix state.\\
+Where is time spent? & Compare engine-only and application wall time. Trace prefill and decode work, KV preemption, HBM traffic, and CPU launch gaps.\\
+Does a second GPU pay? & Compare one GPU, two independent replicas, and one two-way tensor-parallel group. Preserve total inputs and token limits per request.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Crossing order with cache state isolates two effects. If sorting improves throughput with caching disabled, a change in the sequence-length distribution within each batch could explain the gain. If caching reduces newly computed prompt tokens but barely changes makespan, inspect the decode portion and the host input pipeline. If caching helps both orders equally, the working set may already fit between uses. Testing separately on a template-heavy subset and a subset with mostly unique prompts makes these interpretations sharper. A comparison that changes the prompts between its cached and uncached runs cannot identify the same effect.
+
+For the concurrency sweep, plot job time against both knobs alongside the actual number of live sequences per iteration. A configured limit of 32 creates no parallelism if the caller only supplies four outstanding records. Feed the finite queue fast enough for the scheduler to exercise the chosen limit, then log the widths it achieves. At small widths, an increase in output tokens/s with little change in step time is consistent with better weight reuse. At larger widths, rising step time together with KV preemptions points to memory pressure. High HBM traffic and a slowing decode step with few preemptions instead suggest a bandwidth constraint. These observations can be checked by shortening context in a controlled diagnostic trace or changing available cache capacity while preserving the primary workload.
+
+Finally, use the same two devices for the replication and tensor-parallel runs and record their interconnect. Start with a balanced partition of requests, then compare a partition that keeps related documents on one replica. Log per-rank admitted tokens and the time at which each rank finishes. If the second device halves the time to finish only the middle of the job, an average steady-state tokens/s counter will obscure the loss at the tail. Compare the complete makespan and valid records per GPU-hour with the one-device baseline. A speedup below two can still satisfy a shorter deadline, even though that choice consumes more GPU-hours per completed record.
+
+Repeat paired runs in randomized order. Start each cold-cache comparison with empty request state and the same compiled kernels. Report median and range for both engine time and wall time from reading the manifest to writing the last validated record. Identify model loading and graph capture separately. Keeping the slow documents in every run preserves the tail that determines when the batch is finished.
+
+\subsection{Open questions}
+Two gaps connect this application back to the literature. First, shared-prefix scheduling and output-length prediction rely on different information. Token equality can be determined exactly before execution, while stopping behavior must be estimated. An informative evaluation would vary how strongly a template predicts output length while holding its prefix length and frequency fixed. Measuring extra prefills and time spent draining the last requests would show whether an error in prediction damaged locality, phase balance, or both.
+
+Second, cache placement across replicas couples two policies often evaluated separately. A locality-preserving router may raise hits and still extend makespan if one prefix family dominates a node. A load-aware router can split that family, but it pays for another prefill unless the state is transferred. Comparing recomputation, transfer, and waiting under a fixed corpus and an explicit link budget would reveal where the best choice changes. This experiment brings the finite queue in BatchLLM, the resource-aware routing problem in BlendServe, and the placement costs in DistServe into one setting~\cite{batch,blend,dist}.
+
+\section{Conclusion}
+A finite queue gives the runtime a choice each time a sequence finishes. Iteration-level admission creates that choice, block allocation determines which successors fit, and prefix-aware scheduling determines whether the successor can reuse work already paid for. Across GPUs, keeping related requests together preserves a cached document but can leave one replica finishing much later than its peers. The right order therefore depends on both the cost of rereading a document and the work left at the end of the queue.
+
+The search-snippet results put that trade-off in perspective. On its industrial workload, BatchLLM improved throughput even after the baseline enabled chunked prefill and prefix caching. The much larger gain came from a microbenchmark with a different model and longer, more widely shared prefixes. For schema extraction, counting the prefix tokens actually skipped and timing the final checked record would reveal whether the same opportunity exists. That is the connection between the design of a GPU inference system and the deadline of the job it serves.
+
+\clearpage
+\balance
+\interlinepenalty=10000
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
