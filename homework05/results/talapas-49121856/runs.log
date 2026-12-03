@@ -1,0 +1,1988 @@
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 2 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/x.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/answer.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx
+Matrix size:     4 x 6 => 5
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      1
+Is symmetric:    0
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx ... file loaded.
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/x.mtx ... file loaded
+mpi_sample,4,2,2,4,6,5,0.000224524,7.2737e-05,1.924e-06,3.3544e-05,0.000138972,0.000335352
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/answer.mtx ... file saved
+Module		Time
+Load		0.000645
+Vec Bcast	0.000225
+Mat Scatter	0.000073
+Lock Init	0.000002
+COO SpMV	0.000034
+Res Reduce	0.000139
+Store		0.000542
+srun: Job step's --cpus-per-task value exceeds that of job (2 > 1). Job step may never run.
+cpu-bind=MASK - n0189, task  0  0 [1497258]: mask 0x6000000000000000 set
+cpu-bind=MASK - n0189, task  1  1 [1497259]: mask 0x30000000000000000 set
+cpu-bind=MASK - n0189, task  2  2 [1497260]: mask 0x48000000000000000 set
+cpu-bind=MASK - n0189, task  3  3 [1497261]: mask 0x180000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/x.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/answer.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx
+Matrix size:     4 x 6 => 5
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      1
+Is symmetric:    0
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx ... file loaded.
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/x.mtx ... file loaded
+mpi_sample,8,1,1,4,6,5,0.000217821,0.000222991,1.914e-06,1.7112e-05,6.7247e-05,0.000393471
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/answer.mtx ... file saved
+Module		Time
+Load		0.000371
+Vec Bcast	0.000218
+Mat Scatter	0.000223
+Lock Init	0.000002
+COO SpMV	0.000017
+Res Reduce	0.000067
+Store		0.000309
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/x.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/answer.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx
+Matrix size:     4 x 6 => 0
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      1
+Is symmetric:    0
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/a.mtx ... file loaded.
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/x.mtx ... file loaded
+mpi_sample,4,1,1,4,6,0,0.000160914,6.442e-06,2.315e-06,7.584e-06,0.000146276,0.00022273
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/checks/answer.mtx ... file saved
+Module		Time
+Load		0.000319
+Vec Bcast	0.000161
+Mat Scatter	0.000006
+Lock Init	0.000002
+COO SpMV	0.000008
+Res Reduce	0.000146
+Store		0.000282
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,2.66500000001e-06,1.2373e-05,0.000371019,0.031071533,0.000414973,0.031873245
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.820412
+Vec Bcast	0.000003
+Mat Scatter	0.000012
+Lock Init	0.000371
+COO SpMV	0.031072
+Res Reduce	0.000415
+Store		0.027277
+cpu-bind=MASK - n0189, task  0  0 [1497454]: mask 0x2000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000757849,0.018047874,0.000365288,0.016468064,0.00339898,0.036225543
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.813896
+Vec Bcast	0.000758
+Mat Scatter	0.018048
+Lock Init	0.000365
+COO SpMV	0.016468
+Res Reduce	0.003399
+Store		0.026825
+cpu-bind=MASK - n0189, task  0  0 [1497488]: mask 0x2000000000000000 set
+cpu-bind=MASK - n0189, task  1  1 [1497489]: mask 0x10000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.001797019,0.022469732,0.000363546,0.007693979,0.007678139,0.033521303
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.808729
+Vec Bcast	0.001797
+Mat Scatter	0.022470
+Lock Init	0.000364
+COO SpMV	0.007694
+Res Reduce	0.007678
+Store		0.026353
+cpu-bind=MASK - n0189, task  0  0 [1497525]: mask 0x2000000000000000 set
+cpu-bind=MASK - n0189, task  1  1 [1497526]: mask 0x10000000000000000 set
+cpu-bind=MASK - n0189, task  2  2 [1497527]: mask 0x4000000000000000 set
+cpu-bind=MASK - n0189, task  3  3 [1497528]: mask 0x20000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.002821271,0.027236271,0.000391258,0.004196203,0.010893592,0.036262012
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.828883
+Vec Bcast	0.002821
+Mat Scatter	0.027236
+Lock Init	0.000391
+COO SpMV	0.004196
+Res Reduce	0.010894
+Store		0.026541
+cpu-bind=MASK - n0189, task  0  0 [1497577]: mask 0x2000000000000000 set
+cpu-bind=MASK - n0189, task  1  1 [1497578]: mask 0x10000000000000000 set
+cpu-bind=MASK - n0189, task  2  2 [1497579]: mask 0x4000000000000000 set
+cpu-bind=MASK - n0189, task  3  3 [1497580]: mask 0x20000000000000000 set
+cpu-bind=MASK - n0189, task  4  4 [1497581]: mask 0x8000000000000000 set
+cpu-bind=MASK - n0189, task  5  5 [1497582]: mask 0x40000000000000000 set
+cpu-bind=MASK - n0189, task  6  6 [1497583]: mask 0x80000000000000000 set
+cpu-bind=MASK - n0189, task  7  7 [1497584]: mask 0x100000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,3.74699999994e-06,8.87599999999e-06,0.000369728,0.010246101,0.000465297,0.011094843
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.814256
+Vec Bcast	0.000004
+Mat Scatter	0.000009
+Lock Init	0.000370
+COO SpMV	0.010246
+Res Reduce	0.000465
+Store		0.027710
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+cpu-bind=MASK - n0189, task  0  0 [1497656]: mask 0x1e000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,3.68699999997e-06,9.91899999991e-06,0.00038175,0.009170292,0.000319282,0.009885241
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.861016
+Vec Bcast	0.000004
+Mat Scatter	0.000010
+Lock Init	0.000382
+COO SpMV	0.009170
+Res Reduce	0.000319
+Store		0.028655
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+cpu-bind=MASK - n0189, task  0  0 [1497689]: mask 0x1fe000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind verbose,cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,3.29600000004e-06,8.88700000001e-06,0.00038164,0.008250328,0.000389955,0.009034587
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.843042
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000382
+COO SpMV	0.008250
+Res Reduce	0.000390
+Store		0.026918
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+cpu-bind=MASK - n0189, task  0  0 [1497727]: mask 0x1fffe00000001ffe000000000000000 set
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,2.72499999998e-06,9.45799999996e-06,0.000406827,0.008752325,0.000350921,0.009522767
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.832603
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000407
+COO SpMV	0.008752
+Res Reduce	0.000351
+Store		0.028617
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.001918788,0.02570326,0.000426223,0.008034251,0.008668126,0.036769929
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.814425
+Vec Bcast	0.001919
+Mat Scatter	0.025703
+Lock Init	0.000426
+COO SpMV	0.008034
+Res Reduce	0.008668
+Store		0.026550
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.002386851,0.025452276,0.000389304,0.004112455,0.010210645,0.033434078
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.854199
+Vec Bcast	0.002387
+Mat Scatter	0.025452
+Lock Init	0.000389
+COO SpMV	0.004112
+Res Reduce	0.010211
+Store		0.026028
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000709718,0.017189855,0.000366071,0.015273232,0.002291641,0.034118859
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.831905
+Vec Bcast	0.000710
+Mat Scatter	0.017190
+Lock Init	0.000366
+COO SpMV	0.015273
+Res Reduce	0.002292
+Store		0.026324
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,2.46400000004e-06,7.44399999997e-06,0.000363636,0.005780701,0.000363907,0.006518472
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.819818
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000364
+COO SpMV	0.005781
+Res Reduce	0.000364
+Store		0.029325
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,2.33399999994e-06,6.95299999998e-06,0.000393663,0.008404759,0.000353777,0.009162077
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.833168
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000394
+COO SpMV	0.008405
+Res Reduce	0.000354
+Store		0.026268
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,1.73299999995e-06,6.87300000002e-06,0.000362373,0.031535137,0.000342747,0.032249314
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.812450
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000362
+COO SpMV	0.031535
+Res Reduce	0.000343
+Store		0.028215
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.003755131,0.031685371,0.000479955,0.004211973,0.011585547,0.041129239
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.809538
+Vec Bcast	0.003755
+Mat Scatter	0.031685
+Lock Init	0.000480
+COO SpMV	0.004212
+Res Reduce	0.011586
+Store		0.026352
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,3.31600000003e-06,8.13599999994e-06,0.00036049,0.009173489,0.000331916,0.009878589
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.837246
+Vec Bcast	0.000003
+Mat Scatter	0.000008
+Lock Init	0.000360
+COO SpMV	0.009173
+Res Reduce	0.000332
+Store		0.025219
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,3.427e-06,8.52600000001e-06,0.000380297,0.007460369,0.0003393,0.008192179
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.874173
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000380
+COO SpMV	0.007460
+Res Reduce	0.000339
+Store		0.027112
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000655286,0.017868796,0.000394995,0.016288576,0.003262442,0.035794891
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.828427
+Vec Bcast	0.000655
+Mat Scatter	0.017869
+Lock Init	0.000395
+COO SpMV	0.016289
+Res Reduce	0.003262
+Store		0.027151
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.001975595,0.022742596,0.000382742,0.008132566,0.008667344,0.034229378
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.827673
+Vec Bcast	0.001976
+Mat Scatter	0.022743
+Lock Init	0.000383
+COO SpMV	0.008133
+Res Reduce	0.008667
+Store		0.026794
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,2.71500000004e-06,8.49599999997e-06,0.000379927,0.008256059,0.000335463,0.00898315
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.826950
+Vec Bcast	0.000003
+Mat Scatter	0.000008
+Lock Init	0.000380
+COO SpMV	0.008256
+Res Reduce	0.000335
+Store		0.026838
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,2.58399999997e-06,8.12499999991e-06,0.000355971,0.03051285,0.000315365,0.031195386
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.734984
+Vec Bcast	0.000003
+Mat Scatter	0.000008
+Lock Init	0.000356
+COO SpMV	0.030513
+Res Reduce	0.000315
+Store		0.025627
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,2.44500000002e-06,8.75600000005e-06,0.000362904,0.007677087,0.000347526,0.008399069
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.790445
+Vec Bcast	0.000002
+Mat Scatter	0.000009
+Lock Init	0.000363
+COO SpMV	0.007677
+Res Reduce	0.000348
+Store		0.040638
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,2.07399999996e-06,6.55199999988e-06,0.000344781,0.003900285,0.000336565,0.004590597
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.773841
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000345
+COO SpMV	0.003900
+Res Reduce	0.000337
+Store		0.023800
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.00112375,0.019947776,0.00041881,0.008402625,0.009187064,0.031170409
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.749813
+Vec Bcast	0.001124
+Mat Scatter	0.019948
+Lock Init	0.000419
+COO SpMV	0.008403
+Res Reduce	0.009187
+Store		0.026840
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,1.86300000005e-06,1.048e-05,0.000351283,0.030888608,0.000398091,0.031651186
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.808519
+Vec Bcast	0.000002
+Mat Scatter	0.000010
+Lock Init	0.000351
+COO SpMV	0.030889
+Res Reduce	0.000398
+Store		0.025860
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.003763908,0.025746432,0.000383504,0.004213325,0.010032739,0.035017555
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.788258
+Vec Bcast	0.003764
+Mat Scatter	0.025746
+Lock Init	0.000384
+COO SpMV	0.004213
+Res Reduce	0.010033
+Store		0.026273
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000660475,0.01520847,0.000368074,0.014151846,0.001287818,0.031555696
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.721115
+Vec Bcast	0.000660
+Mat Scatter	0.015208
+Lock Init	0.000368
+COO SpMV	0.014152
+Res Reduce	0.001288
+Store		0.023436
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,2.71500000004e-06,8.71599999996e-06,0.000345893,0.009169691,0.000344239,0.009872056
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.724081
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000346
+COO SpMV	0.009170
+Res Reduce	0.000344
+Store		0.024586
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.003807389,0.027025614,0.000377732,0.004849355,0.010406444,0.037342498
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.726443
+Vec Bcast	0.003807
+Mat Scatter	0.027026
+Lock Init	0.000378
+COO SpMV	0.004849
+Res Reduce	0.010406
+Store		0.024427
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.00062613,0.017029072,0.000394023,0.013489428,0.000883566,0.032009843
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.707959
+Vec Bcast	0.000626
+Mat Scatter	0.017029
+Lock Init	0.000394
+COO SpMV	0.013489
+Res Reduce	0.000884
+Store		0.023180
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,2.06400000002e-06,7.67499999998e-06,0.000354048,0.004819478,0.000563864,0.005747629
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.722104
+Vec Bcast	0.000002
+Mat Scatter	0.000008
+Lock Init	0.000354
+COO SpMV	0.004819
+Res Reduce	0.000564
+Store		0.024122
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,2.01300000002e-06,7.32300000006e-06,0.00032871,0.008163685,0.000347616,0.008849999
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.734460
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000329
+COO SpMV	0.008164
+Res Reduce	0.000348
+Store		0.023516
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,2.13400000004e-06,7.07300000002e-06,0.000326165,0.027677793,0.000332337,0.028346875
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.717807
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000326
+COO SpMV	0.027678
+Res Reduce	0.000332
+Store		0.023730
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,2.58500000005e-06,8.55600000005e-06,0.000341985,0.019934952,0.000392671,0.02068137
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.726589
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000342
+COO SpMV	0.019935
+Res Reduce	0.000393
+Store		0.024127
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.001196366,0.021564295,0.000348076,0.007909676,0.006757002,0.031220404
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.745717
+Vec Bcast	0.001196
+Mat Scatter	0.021564
+Lock Init	0.000348
+COO SpMV	0.007910
+Res Reduce	0.006757
+Store		0.023663
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.002801853,0.02857728,0.00048765,0.003920322,0.010548713,0.036720996
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.748537
+Vec Bcast	0.002802
+Mat Scatter	0.028577
+Lock Init	0.000488
+COO SpMV	0.003920
+Res Reduce	0.010549
+Store		0.025122
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,1.89300000009e-06,7.39399999994e-06,0.000328389,0.027874915,0.000391027,0.02860445
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.731901
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000328
+COO SpMV	0.027875
+Res Reduce	0.000391
+Store		0.023576
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,2.19400000001e-06,7.76499999999e-06,0.000321266,0.008195154,0.000438447,0.008965426
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.736039
+Vec Bcast	0.000002
+Mat Scatter	0.000008
+Lock Init	0.000321
+COO SpMV	0.008195
+Res Reduce	0.000438
+Store		0.023281
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,1.93399999993e-06,8.29499999999e-06,0.000361522,0.008893621,0.000358666,0.009624539
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.737297
+Vec Bcast	0.000002
+Mat Scatter	0.000008
+Lock Init	0.000362
+COO SpMV	0.008894
+Res Reduce	0.000359
+Store		0.024541
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000640678,0.018270884,0.000372963,0.015542269,0.002631683,0.035488332
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.738613
+Vec Bcast	0.000641
+Mat Scatter	0.018271
+Lock Init	0.000373
+COO SpMV	0.015542
+Res Reduce	0.002632
+Store		0.023909
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.001835992,0.023178389,0.000351653,0.008246731,0.008509727,0.034944286
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.745400
+Vec Bcast	0.001836
+Mat Scatter	0.023178
+Lock Init	0.000352
+COO SpMV	0.008247
+Res Reduce	0.008510
+Store		0.023902
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,2.214e-06,7.06299999997e-06,0.000351302,0.009109549,0.000332737,0.009803136
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.764881
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000351
+COO SpMV	0.009110
+Res Reduce	0.000333
+Store		0.024772
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.003014524,0.027416852,0.000384134,0.003848127,0.010677595,0.035673972
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.808383
+Vec Bcast	0.003015
+Mat Scatter	0.027417
+Lock Init	0.000384
+COO SpMV	0.003848
+Res Reduce	0.010678
+Store		0.023659
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,2.104e-06,7.37399999995e-06,0.000331054,0.02798336,0.000386379,0.028711162
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.788585
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000331
+COO SpMV	0.027983
+Res Reduce	0.000386
+Store		0.024536
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000921036,0.017432574,0.000396678,0.015030022,0.002168439,0.034327753
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.799978
+Vec Bcast	0.000921
+Mat Scatter	0.017433
+Lock Init	0.000397
+COO SpMV	0.015030
+Res Reduce	0.002168
+Store		0.024541
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,3.44600000002e-06,8.92699999999e-06,0.000311377,0.0372953,0.000413139,0.03803298
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.753954
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000311
+COO SpMV	0.037295
+Res Reduce	0.000413
+Store		0.025357
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,2.52499999998e-06,7.25400000001e-06,0.000344079,0.006125822,0.00036576,0.00684592
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.757966
+Vec Bcast	0.000003
+Mat Scatter	0.000007
+Lock Init	0.000344
+COO SpMV	0.006126
+Res Reduce	0.000366
+Store		0.023642
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.00127808,0.021813044,0.000418649,0.008280685,0.008130482,0.033050936
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.759427
+Vec Bcast	0.001278
+Mat Scatter	0.021813
+Lock Init	0.000419
+COO SpMV	0.008281
+Res Reduce	0.008130
+Store		0.024346
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,1.72300000001e-06,8.98699999996e-06,0.000361362,0.006142733,0.000557221,0.007072286
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.810976
+Vec Bcast	0.000002
+Mat Scatter	0.000009
+Lock Init	0.000361
+COO SpMV	0.006143
+Res Reduce	0.000557
+Store		0.025158
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 2 --ntasks-per-node 2 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,2,1,1,62451,62451,4007383,0.000631681,0.018265755,0.00039225,0.014851086,0.000714698,0.034721926
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.779243
+Vec Bcast	0.000632
+Mat Scatter	0.018266
+Lock Init	0.000392
+COO SpMV	0.014851
+Res Reduce	0.000715
+Store		0.025695
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 4 --ntasks-per-node 4 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,4,1,1,62451,62451,4007383,0.002022173,0.021733153,0.00037631,0.007787736,0.007452113,0.032970034
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.792592
+Vec Bcast	0.002022
+Mat Scatter	0.021733
+Lock Init	0.000376
+COO SpMV	0.007788
+Res Reduce	0.007452
+Store		0.025513
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 8 --ntasks-per-node 8 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,8,1,1,62451,62451,4007383,0.002371652,0.024422545,0.000391458,0.004497632,0.010122018,0.032367036
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.788920
+Vec Bcast	0.002372
+Mat Scatter	0.024423
+Lock Init	0.000391
+COO SpMV	0.004498
+Res Reduce	0.010122
+Store		0.026337
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 8 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,8,8,62451,62451,4007383,3.07600000005e-06,1.081e-05,0.000385016,0.010694558,0.000414011,0.011508362
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.784657
+Vec Bcast	0.000003
+Mat Scatter	0.000011
+Lock Init	0.000385
+COO SpMV	0.010695
+Res Reduce	0.000414
+Store		0.027141
+srun: Job step's --cpus-per-task value exceeds that of job (8 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 4 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,4,4,62451,62451,4007383,2.36399999998e-06,7.17300000008e-06,0.000360159,0.009563735,0.000382742,0.010316735
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.799654
+Vec Bcast	0.000002
+Mat Scatter	0.000007
+Lock Init	0.000360
+COO SpMV	0.009564
+Res Reduce	0.000383
+Store		0.027650
+srun: Job step's --cpus-per-task value exceeds that of job (4 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 28 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,28,28,62451,62451,4007383,3.31599999992e-06,8.22600000006e-06,0.000368375,0.00749862,0.000344319,0.008223327
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.806259
+Vec Bcast	0.000003
+Mat Scatter	0.000008
+Lock Init	0.000368
+COO SpMV	0.007499
+Res Reduce	0.000344
+Store		0.027339
+srun: Job step's --cpus-per-task value exceeds that of job (28 > 1). Job step may never run.
+
+$ srun --mpi=pmix --exact --kill-on-bad-exit=1 --nodes 1 --nodelist n0189 --ntasks 1 --ntasks-per-node 1 --cpus-per-task 1 --cpu-bind cores /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121856/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx
+-----------------------------------------------------
+Matrix name:     /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx
+Matrix size:     62451 x 62451 => 2034917
+-----------------------------------------------------
+Is matrix:       1
+Is sparse:       1
+-----------------------------------------------------
+Is complex:      0
+Is real:         1
+Is integer:      0
+Is pattern only: 0
+-----------------------------------------------------
+Is general:      0
+Is symmetric:    1
+Is skewed:       0
+Is hermitian:    0
+-----------------------------------------------------
+Matrix file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/cant.mtx ... file loaded.
+Expanding symmetric matrix ... done
+  Total # of non-zeros is 4007383
+Vector file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/cant/b.mtx ... file loaded
+mpi_sample,1,1,1,62451,62451,4007383,2.65499999996e-06,8.51599999996e-06,0.000368825,0.031555276,0.000363165,0.032299348
+Result file name: /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121856/cant-result.mtx ... file saved
+Module		Time
+Load		0.824870
+Vec Bcast	0.000003
+Mat Scatter	0.000009
+Lock Init	0.000369
+COO SpMV	0.031555
+Res Reduce	0.000363
+Store		0.027269
+

@@ -1,0 +1,22 @@
+#!/bin/bash -l
+#SBATCH --account=cis431_531
+#SBATCH --partition=compute
+#SBATCH --job-name=hw05-spmv
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=28
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=3G
+#SBATCH --time=00:06:00
+#SBATCH --output=slurm-%j.out
+#SBATCH --error=slurm-%j.err
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+mode="${1:-single}"
+result="results/talapas-$SLURM_JOB_ID"
+build="results/.build-$SLURM_JOB_ID"
+mkdir -p "$build"
+module load openmpi/4.1.5
+module list 2>&1
+cp Makefile main.cc main.h common.cc common.h mmio.cc mmio.h "$build/"
+make -C "$build" flags='-O3 -g -std=c++14 -Wall -Wextra -fopenmp -DDEBUG=0'
+python3 benchmark.py "$mode" --binary "$build/spmv" --output "$result"

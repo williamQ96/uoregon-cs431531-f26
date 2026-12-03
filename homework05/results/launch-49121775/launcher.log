@@ -1,0 +1,9 @@
+$ mpirun -np 4 --bind-to core -x OMP_NUM_THREADS -x OMP_DYNAMIC -x OMP_PLACES -x OMP_PROC_BIND --host n0191 --map-by slot:PE=2 --report-bindings /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121775/spmv /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121775/checks/a.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121775/checks/x.mtx /gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121775/checks/answer.mtx
+This version of Spack (openmpi ~legacylaunchers schedulers=slurm) 
+is installed without the mpiexec/mpirun commands to prevent 
+unintended performance issues. See https://github.com/spack/spack/pull/10340 
+for more details.
+If you understand the potential consequences of a misconfigured mpirun, you can
+use spack to install 'openmpi+legacylaunchers' to restore the executables.
+Otherwise, use srun to launch your MPI executables.
+

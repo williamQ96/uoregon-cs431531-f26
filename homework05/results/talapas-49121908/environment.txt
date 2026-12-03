@@ -1,0 +1,79 @@
+platform=Talapas
+job_id=49121908
+hosts=n0119,n0120,n0122,n0128
+git_source=720b3dd
+MPI launcher: srun --mpi=pmix --exact
+JobId=49121908 JobName=hw05-spmv
+   UserId=williamq(93844) GroupId=uoregon(131) MCS_label=N/A
+   Priority=46464 Nice=0 Account=cis431_531 QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:11 TimeLimit=00:06:00 TimeMin=N/A
+   SubmitTime=2026-12-02T19:44:18 EligibleTime=2026-12-02T19:45:58
+   AccrueTime=Unknown
+   StartTime=2026-12-02T19:45:58 EndTime=2026-12-02T19:51:58 Deadline=N/A
+   PreemptEligibleTime=2026-12-02T19:45:58 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-02T19:45:58 Scheduler=Backfill
+   Partition=compute AllocNode:Sid=login4:3675193
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=n[0119-0120,0122,0128]
+   BatchHost=n0119
+   NumNodes=4 NumCPUs=112 NumTasks=4 CPUs/Task=28 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=112,mem=12G,node=4,billing=112
+   AllocTRES=cpu=112,mem=12G,node=4,billing=112
+   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*
+   MinCPUsNode=28 MinMemoryNode=3G MinTmpDiskNode=0
+   Features=7713 DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/benchmark.batch
+   SubmitLine=sbatch --parsable --dependency=afterok:49121856 --kill-on-invalid-dep=yes --constraint=7713 --nodes=4 --ntasks-per-node=1 --cpus-per-task=28 benchmark.batch multinode
+   WorkDir=/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3
+   StdErr=/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/slurm-49121908.err
+   StdIn=/dev/null
+   StdOut=/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/slurm-49121908.out
+   KillOnInvalidDependent=Yes
+   TresPerTask=cpu=28
+Open MPI v4.1.5
+
+http://www.open-mpi.org/community/help/
+/gpfs/packages/spack/spack-rhel8/opt/spack/linux-rhel8-broadwell/gcc-8.5.0/gcc-13.1.0-pcukou32lkbpveja3uuimh2lbpjvbu2w/bin/g++
+g++ (Spack GCC) 13.1.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              128
+On-line CPU(s) list: 0-127
+Thread(s) per core:  1
+Core(s) per socket:  64
+Socket(s):           2
+NUMA node(s):        8
+Vendor ID:           AuthenticAMD
+CPU family:          25
+Model:               1
+Model name:          AMD EPYC 7713 64-Core Processor
+Stepping:            1
+CPU MHz:             3093.595
+BogoMIPS:            3992.17
+Virtualization:      AMD-V
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            512K
+L3 cache:            32768K
+NUMA node0 CPU(s):   0-15
+NUMA node1 CPU(s):   16-31
+NUMA node2 CPU(s):   32-47
+NUMA node3 CPU(s):   48-63
+NUMA node4 CPU(s):   64-79
+NUMA node5 CPU(s):   80-95
+NUMA node6 CPU(s):   96-111
+NUMA node7 CPU(s):   112-127
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd amd_ppin brs arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca
+OMP_DYNAMIC=false, OMP_PLACES=cores, OMP_PROC_BIND=close
+sha256 cant.mtx ac3ffe2f28df4d2a05fd8351aace76cf619a6ffe9187a23ffee835510dfed702
+sha256 b.mtx a4c831f78ad85f7f82f332051a6f1b3b4638f9baa292294715518879d5e41b81
+sha256 ans.mtx 760df91981095a1f9caca62454ce3656ccc095f15e83b9c682aa70837bf468c2
+sha256 main.cc cdc48d551cd6cda638112baf3a3eb478f8017681c306f227a98638aa4c2957f5
+sha256 spmv e5b846be23d6be74f477390278c911b96c93181bade9e2a8da4901b2f181d2e6

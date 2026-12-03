@@ -1,0 +1,1 @@
+PASS: 4 ranks split 5 entries (remainder), 8 ranks split 5 entries (empty ranks), and 4 ranks split a zero-entry rectangular matrix. The first two inputs also contain duplicate coordinates and an empty output row.

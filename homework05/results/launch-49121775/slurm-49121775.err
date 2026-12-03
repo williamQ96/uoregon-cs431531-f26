@@ -1,0 +1,108 @@
+main.cc: In function 'int main(int, char**)':
+main.cc:35:17: warning: unused variable 'res2' [-Wunused-variable]
+   35 |         double* res2;
+      |                 ^~~~
+main.cc:36:17: warning: unused variable 'res3' [-Wunused-variable]
+   36 |         double* res3;
+      |                 ^~~~
+main.cc: In function 'void spmv_coo(int*, int*, double*, int, int, int, double*, double*, omp_lock_t*)':
+main.cc:365:26: warning: unused parameter 'n' [-Wunused-parameter]
+  365 |               int m, int n, int nnz, double* vector_x, double *res,
+      |                      ~~~~^
+main.cc: In function 'void expand_symmetry(int, int, int*, int**, int**, double**)':
+main.cc:421:26: warning: unused parameter 'm' [-Wunused-parameter]
+  421 | void expand_symmetry(int m, int n, int* nnz_, int** row_ind, int** col_ind,
+      |                      ~~~~^
+main.cc:421:33: warning: unused parameter 'n' [-Wunused-parameter]
+  421 | void expand_symmetry(int m, int n, int* nnz_, int** row_ind, int** col_ind,
+      |                             ~~~~^
+mmio.cc: In function 'int mm_read_mtx_crd_data(FILE*, int, int, int, int*, int*, double*, char*)':
+mmio.cc:265:39: warning: unused parameter 'M' [-Wunused-parameter]
+  265 | int mm_read_mtx_crd_data(FILE *f, int M, int N, int nz, int I[], int J[],
+      |                                   ~~~~^
+mmio.cc:265:46: warning: unused parameter 'N' [-Wunused-parameter]
+  265 | int mm_read_mtx_crd_data(FILE *f, int M, int N, int nz, int I[], int J[],
+      |                                          ~~~~^
+In file included from mmio.cc:15:
+mmio.cc: In function 'char* mm_typecode_to_str(char*)':
+mmio.h:104:33: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  104 | #define MM_MTX_STR              "matrix"
+      |                                 ^~~~~~~~
+mmio.cc:464:20: note: in expansion of macro 'MM_MTX_STR'
+  464 |         types[0] = MM_MTX_STR;
+      |                    ^~~~~~~~~~
+mmio.h:108:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  108 | #define MM_SPARSE_STR   "coordinate"
+      |                         ^~~~~~~~~~~~
+mmio.cc:470:20: note: in expansion of macro 'MM_SPARSE_STR'
+  470 |         types[1] = MM_SPARSE_STR;
+      |                    ^~~~~~~~~~~~~
+mmio.h:106:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  106 | #define MM_DENSE_STR    "array"
+      |                         ^~~~~~~
+mmio.cc:473:20: note: in expansion of macro 'MM_DENSE_STR'
+  473 |         types[1] = MM_DENSE_STR;
+      |                    ^~~~~~~~~~~~
+mmio.h:110:33: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  110 | #define MM_REAL_STR             "real"
+      |                                 ^~~~~~
+mmio.cc:479:20: note: in expansion of macro 'MM_REAL_STR'
+  479 |         types[2] = MM_REAL_STR;
+      |                    ^~~~~~~~~~~
+mmio.h:109:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  109 | #define MM_COMPLEX_STR  "complex"
+      |                         ^~~~~~~~~
+mmio.cc:482:20: note: in expansion of macro 'MM_COMPLEX_STR'
+  482 |         types[2] = MM_COMPLEX_STR;
+      |                    ^~~~~~~~~~~~~~
+mmio.h:116:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  116 | #define MM_PATTERN_STR  "pattern"
+      |                         ^~~~~~~~~
+mmio.cc:485:20: note: in expansion of macro 'MM_PATTERN_STR'
+  485 |         types[2] = MM_PATTERN_STR;
+      |                    ^~~~~~~~~~~~~~
+mmio.h:111:33: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  111 | #define MM_INT_STR              "integer"
+      |                                 ^~~~~~~~~
+mmio.cc:488:20: note: in expansion of macro 'MM_INT_STR'
+  488 |         types[2] = MM_INT_STR;
+      |                    ^~~~~~~~~~
+mmio.h:112:25: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  112 | #define MM_GENERAL_STR  "general"
+      |                         ^~~~~~~~~
+mmio.cc:495:20: note: in expansion of macro 'MM_GENERAL_STR'
+  495 |         types[3] = MM_GENERAL_STR;
+      |                    ^~~~~~~~~~~~~~
+mmio.h:113:33: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  113 | #define MM_SYMM_STR             "symmetric"
+      |                                 ^~~~~~~~~~~
+mmio.cc:498:20: note: in expansion of macro 'MM_SYMM_STR'
+  498 |         types[3] = MM_SYMM_STR;
+      |                    ^~~~~~~~~~~
+mmio.h:114:33: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  114 | #define MM_HERM_STR             "hermitian"
+      |                                 ^~~~~~~~~~~
+mmio.cc:501:20: note: in expansion of macro 'MM_HERM_STR'
+  501 |         types[3] = MM_HERM_STR;
+      |                    ^~~~~~~~~~~
+mmio.h:115:33: warning: ISO C++ forbids converting a string constant to 'char*' [-Wwrite-strings]
+  115 | #define MM_SKEW_STR             "skew-symmetric"
+      |                                 ^~~~~~~~~~~~~~~~
+mmio.cc:504:20: note: in expansion of macro 'MM_SKEW_STR'
+  504 |         types[3] = MM_SKEW_STR;
+      |                    ^~~~~~~~~~~
+mmio.cc:460:9: warning: variable 'error' set but not used [-Wunused-but-set-variable]
+  460 |     int error =0;
+      |         ^~~~~
+Traceback (most recent call last):
+  File "/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/benchmark.py", line 181, in <module>
+    main()
+  File "/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/benchmark.py", line 162, in main
+    verify_edges(output, hosts, binary, log)
+  File "/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/benchmark.py", line 94, in verify_edges
+    execute(Layout(1, 4, 2), hosts, binary, matrix, vector, answer, log, binding=True)
+  File "/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/benchmark.py", line 70, in execute
+    run.check_returncode()
+  File "/packages/miniconda3/20240410/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['mpirun', '-np', '4', '--bind-to', 'core', '-x', 'OMP_NUM_THREADS', '-x', 'OMP_DYNAMIC', '-x', 'OMP_PLACES', '-x', 'OMP_PROC_BIND', '--host', 'n0191', '--map-by', 'slot:PE=2', '--report-bindings', '/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121775/spmv', '/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121775/checks/a.mtx', '/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121775/checks/x.mtx', '/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/talapas-49121775/checks/answer.mtx']' returned non-zero exit status 2.

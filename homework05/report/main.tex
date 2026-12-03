@@ -1,0 +1,53 @@
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+\settopmatter{printacmref=false,printccs=false,printfolios=false}
+\pagestyle{empty}
+\input{metrics.tex}
+\title{Distributed Sparse Matrix--Vector Multiplication with MPI}
+\author{CIS 431/531 --- Homework 5}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section{Implementation}
+For \(y=Ax\), rank zero loads the supplied symmetric matrix and expands its
+stored triangle to 4,007,383 COO entries across 62,451 rows. It broadcasts the
+input vector and scatters the coordinate and value arrays with
+\texttt{MPI\_Scatterv}. Chunks are contiguous and their counts differ by at most
+one. Each process runs the supplied OpenMP COO loop, with a lock per row,
+and produces a dense partial vector. \texttt{MPI\_Reduce} with \texttt{MPI\_SUM}
+combines these vectors on rank zero. Before timing on \texttt{cant}, the
+single-node workload tests uneven splits, empty ranks, duplicate entries,
+and a rectangular matrix with zero entries.
+
+\section{Method}
+\input{environment.tex}
+A warmup precedes seven timed trials per layout. Layout order is shuffled
+within each round. The experiment recorded \SampleCount{} measurements
+across \LayoutCount{} job and layout pairs. The distributed time is the maximum
+over ranks from the start of broadcast through result reduction. Local COO
+time includes initialization of its partial output and all row updates. The
+measurements exclude input loading, process startup, result writing and the
+collection of timing statistics. On every measured run, the result matched
+the supplied answer within the \(10^{-6}\) absolute tolerance. The largest
+observed error was \MaxError{}.
+
+\section{Results}
+\input{findings.tex}
+\begin{table}[ht]
+\caption{Median phase and whole-call times in milliseconds.}
+\centering
+\input{table.tex}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{scaling.pdf}
+\caption{Median distributed and local COO times per layout. Shading is the
+interquartile range of the distributed time.}
+\Description{Line plots compare distributed and local COO times across MPI and OpenMP layouts.}
+\end{figure}
+
+\paragraph{Provenance.} Based on the official course starter. Implementation,
+benchmark automation, and report preparation used AI assistance.
+\end{document}

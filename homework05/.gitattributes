@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.mtx binary
+*.pdf binary
+READ.ME -whitespace
+Makefile -whitespace
+mpi_test.batch -whitespace
+mmio.* -whitespace
+common.* -whitespace
+main.h -whitespace
+main.cc -whitespace
+# Keep the scheduler and runtime output exactly as collected.
+results/talapas-*/runs.log -whitespace
+results/launch-*/launcher.log -whitespace
+results/**/slurm-*.out -whitespace

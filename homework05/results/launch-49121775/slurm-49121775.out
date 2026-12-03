@@ -1,0 +1,15 @@
+
+Currently Loaded Modules:
+  1) .spack (H)   2) gcc/13.1.0   3) openmpi/4.1.5
+
+  Where:
+   H:  Hidden Module
+
+ 
+
+make: Entering directory '/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121775'
+mpic++ -c -O3 -g -std=c++14 -Wall -Wextra -fopenmp -DDEBUG=0 main.cc -o main.o
+mpic++ -c -O3 -g -std=c++14 -Wall -Wextra -fopenmp -DDEBUG=0 mmio.cc -o mmio.o
+mpic++ -c -O3 -g -std=c++14 -Wall -Wextra -fopenmp -DDEBUG=0 common.cc -o common.o
+mpic++ -O3 -g -std=c++14 -Wall -Wextra -fopenmp -DDEBUG=0 -o spmv main.o mmio.o common.o
+make: Leaving directory '/gpfs/home/williamq/cis431_531/homework05-20261202-1c240b3/results/.build-49121775'

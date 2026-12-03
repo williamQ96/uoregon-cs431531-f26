@@ -1,0 +1,8 @@
+/spmv
+*.o
+/ans.mtx
+/results/.build-*/
+/report/*.aux
+/report/*.log
+/report/*.out
+__pycache__/

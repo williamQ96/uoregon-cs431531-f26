@@ -1,0 +1,18 @@
+\textbf{Single node.} One rank with 28 threads reduced the median
+distributed time from 31.20 to 8.19\,ms, a \(3.81\times\) speedup.
+Eight single-threaded ranks reduced the local multiply from 30.51
+to 4.21\,ms, but the distributed call took 35.67\,ms. Scatter alone
+took 27.03\,ms. In the single-rank layouts, the input slice stays
+in place, so the reduction in local multiply time carries through
+to total time.
+
+\textbf{Across nodes.} With 28 threads per rank, the median was
+5.07\,ms on one node, 28.60\,ms on two, and 36.45\,ms on four.
+Two nodes gave the fastest cross-node local multiply, 3.15\,ms.
+Increasing from two to four nodes raised scatter from 22.69 to
+29.50\,ms and result reduction from 4.13 to 15.05\,ms. For this
+one-shot workload, distributing the sparse matrix from rank zero
+and reducing a dense partial vector from each rank outweighed the
+local computing gain. Per-phase maxima can come from different
+ranks, so they need not sum to the whole-call time. Single-node
+baselines are interpreted within their own allocation.
